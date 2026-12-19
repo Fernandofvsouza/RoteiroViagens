@@ -43,5 +43,17 @@ public class ViagemService {
             .bodyToMono(JsonNode.class);
 
 }
-
+    private String extrairTexto (JsonNode node) {
+        JsonNode listOutput = node.path("output");
+        for(JsonNode element : listOutput) {
+            String type = element.path("type").asString();
+            if(type.equals("message")){
+                JsonNode contentNode = element.path("content");
+                JsonNode firstNode = contentNode.path(0);
+                String text = firstNode.path("text").asString();
+                return text;
+            }
+        }
+        throw new IllegalStateException("A resposta da OpenAI não trouxe nenhuma mensagem");
+    }
 }
