@@ -21,7 +21,7 @@ public class ViagemService {
         this.webClient = webClient;
     }
 
-    public Mono<JsonNode> gerarRoteiro(ViagemRequest viagemRequest) {
+    public Mono<String> gerarRoteiro(ViagemRequest viagemRequest) {
         String input = "Cria um roteiro de viagem para " + viagemRequest.getDestino() + " com duração de " + viagemRequest.getQuantidadeDeDias() + " dias. " +
                 "O orçamento total disponível é de " + viagemRequest.getOrcamento() + " " + viagemRequest.getMoeda() + " e o estilo de viagem é " +
                 viagemRequest.getEstiloViagem() + "." +
@@ -40,7 +40,8 @@ public class ViagemService {
             .post()
             .bodyValue(requestBody)
             .retrieve()
-            .bodyToMono(JsonNode.class);
+            .bodyToMono(JsonNode.class)
+            .map(resposta -> extrairTexto(resposta));
 
 }
     private String extrairTexto (JsonNode node) {

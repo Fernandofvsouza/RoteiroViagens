@@ -7,7 +7,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import reactor.core.publisher.Mono;
-import tools.jackson.databind.JsonNode;
 
 @RestController
 @RequestMapping("/viagem")
@@ -20,7 +19,7 @@ public class ViagemController {
     }
 
     @PostMapping("/roteiros")
-    public Mono<JsonNode> criarViagem(@Valid @RequestBody ViagemRequest viagemRequest) {
+    public Mono<String> criarViagem(@Valid @RequestBody ViagemRequest viagemRequest) {
         return viagemService.gerarRoteiro(viagemRequest);
 
     }
