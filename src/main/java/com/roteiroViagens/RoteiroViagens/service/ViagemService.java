@@ -2,6 +2,7 @@ package com.roteiroViagens.RoteiroViagens.service;
 
 
 import com.roteiroViagens.RoteiroViagens.dto.ViagemRequest;
+import com.roteiroViagens.RoteiroViagens.exception.InvalidResponseException;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
@@ -48,13 +49,13 @@ public class ViagemService {
         JsonNode listOutput = node.path("output");
         for(JsonNode element : listOutput) {
             String type = element.path("type").asString();
-            if(type.equals("message")){
+            if(type.equals("message")) {
                 JsonNode contentNode = element.path("content");
                 JsonNode firstNode = contentNode.path(0);
                 String text = firstNode.path("text").asString();
                 return text;
             }
         }
-        throw new IllegalStateException("A resposta da OpenAI não trouxe nenhuma mensagem");
+        throw new InvalidResponseException("A resposta da OpenAI não contém nenhum elemento do tipo 'message'");
     }
 }
